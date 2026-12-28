@@ -1,5 +1,5 @@
 // 状態管理
-let allPokemonList = [...POKEMON_DATA]; // 初期値（通信失敗時のバックアップ兼・カスタムタグ保持用）
+let allPokemonList = [...POKEMON_DATA];
 let selectedWishes = [];
 let askedQuestionIds = new Set();
 let currentQuestion = null;
@@ -19,14 +19,13 @@ const elChoices = document.getElementById("choices-container");
 const elWishesList = document.getElementById("wishes-list");
 const elBtnAsk = document.getElementById("btn-ask");
 
-// 画面切り替え
 function showScreen(name) {
   Object.values(screens).forEach(s => s.classList.remove("active"));
   screens[name].classList.add("active");
 }
 
 // ==========================================
-// PokeAPIから全ポケモン（1,025匹）を一括取得してタグ付け
+// PokeAPIから全ポケモン（1,025匹）を一括取得
 // ==========================================
 async function loadAllPokemonFromAPI() {
   const startBtn = document.getElementById("btn-start");
@@ -68,7 +67,6 @@ async function loadAllPokemonFromAPI() {
     const speciesList = json?.data?.pokemon_v2_pokemonspecies;
 
     if (Array.isArray(speciesList) && speciesList.length > 0) {
-      // 既存のカスタムデータ（data.js）をIDで引けるようにしておく
       const customMap = new Map(POKEMON_DATA.map(p => [p.id, p]));
 
       allPokemonList = speciesList.map(sp => {
@@ -84,15 +82,12 @@ async function loadAllPokemonFromAPI() {
         const shape = sp.pokemon_v2_pokemonshape?.name || "";
         const habitat = sp.pokemon_v2_pokemonhabitat?.name || "";
 
-        // 公式データから自動でタグを生成
         const tags = new Set(custom ? custom.tags : []);
 
-        // 1. サイズ
         if (height <= 7) tags.add("small");
         else if (height <= 15) tags.add("medium");
         else tags.add("large");
 
-        // 2. 色
         if (color === "red") tags.add("red");
         if (color === "blue") tags.add("blue");
         if (color === "yellow") tags.add("yellow");
@@ -100,7 +95,6 @@ async function loadAllPokemonFromAPI() {
         if (color === "purple" || color === "pink") tags.add("purple_pink");
         if (["white", "black", "brown", "gray"].includes(color)) tags.add("monochrome");
 
-        // 3. タイプ
         if (types.some(t => ["fire", "electric", "dragon"].includes(t))) tags.add("type_hot");
         if (types.some(t => ["water", "ice", "grass"].includes(t))) tags.add("type_nature");
         if (types.some(t => ["ghost", "dark", "poison"].includes(t))) tags.add("type_dark");
@@ -108,46 +102,29 @@ async function loadAllPokemonFromAPI() {
         if (types.some(t => ["fighting", "steel"].includes(t))) tags.add("type_steel_fight");
         if (types.some(t => ["normal", "ground", "rock", "bug"].includes(t))) tags.add("type_normal");
 
-        // 4. 見た目・シルエット・モチーフ
         if (shape === "humanoid" || shape === "upright") tags.add("humanoid");
         if (shape === "wings" || shape === "bug-wings" || types.includes("flying")) tags.add("winged");
-        if (shape === "ball" || shape === "blob") {
-          tags.add("squishy");
-          tags.add("chill");
-        }
-        if (shape === "quadruped") {
-          tags.add("animal");
-          tags.add("fluffy");
-        }
+        if (shape === "ball" || shape === "blob") { tags.add("squishy"); tags.add("chill"); }
+        if (shape === "quadruped") { tags.add("animal"); tags.add("fluffy"); }
         if (types.includes("dragon") || shape === "upright") tags.add("monster");
         if (types.includes("ghost") || types.includes("fairy") || types.includes("psychic")) tags.add("spirit");
 
-        // 5. 雰囲気の自動推定
         if (height <= 6 || types.includes("fairy") || color === "pink") tags.add("cute");
         if (types.includes("dragon") || types.includes("fighting") || types.includes("steel") || height >= 16) {
-          tags.add("strong");
-          tags.add("cool");
+          tags.add("strong"); tags.add("cool");
         }
         if (types.includes("ghost") || types.includes("dark") || types.includes("psychic")) tags.add("mystery");
         if (types.includes("ice") || types.includes("fairy")) tags.add("beautiful");
 
-        // 6. 進化・伝説
-        if (sp.is_legendary || sp.is_mythical) {
-          tags.add("legend");
-          tags.add("strong");
-        } else if (sp.evolves_from_species_id) {
-          tags.add("evolved");
-        } else {
-          tags.add("unevolved");
-        }
+        if (sp.is_legendary || sp.is_mythical) { tags.add("legend"); tags.add("strong"); }
+        else if (sp.evolves_from_species_id) tags.add("evolved");
+        else tags.add("unevolved");
 
-        // 7. 生息地・シチュエーション
         if (habitat === "urban") tags.add("city");
         if (["forest", "grassland"].includes(habitat) || types.includes("grass")) tags.add("forest");
         if (habitat === "cave" || types.includes("ghost") || types.includes("dark")) tags.add("night");
         if (["sea", "waters-edge"].includes(habitat) || types.includes("water") || types.includes("flying")) tags.add("sky_sea");
 
-        // 8. 御三家（各世代の最初3匹の系統）
         const starterIds = [
           1,2,3,4,5,6,7,8,9, 152,153,154,155,156,157,158,159,160,
           252,253,254,255,256,257,258,259,260, 387,388,389,390,391,392,393,394,395,
@@ -167,7 +144,6 @@ async function loadAllPokemonFromAPI() {
         };
       });
 
-      // 読み込み完了をトップ画面に表示
       const descEl = document.querySelector("#screen-start .description");
       if (descEl) {
         const badge = document.createElement("div");
@@ -184,7 +160,6 @@ async function loadAllPokemonFromAPI() {
   }
 }
 
-// 選ばれた1匹の公式図鑑説明文（日英）をPokeAPIから取得
 async function fetchPokemonDescription(poke) {
   if (poke.desc && poke.descEn) {
     return { desc: poke.desc, descEn: poke.descEn };
@@ -279,7 +254,6 @@ function findBestPokemon() {
 
   allPokemonList.forEach(poke => {
     const matched = poke.tags.filter(t => userTags.includes(t));
-    // 一致数を最優先しつつ、タグ一致率も加味
     const score = matched.length * 10 + (matched.length / Math.max(poke.tags.length, 1));
 
     if (score > bestScore) {
@@ -293,14 +267,26 @@ function findBestPokemon() {
   return topCandidates[Math.floor(Math.random() * topCandidates.length)];
 }
 
+// ==========================================
+// 詠唱（結果読み込み）演出：日英併記
+// ==========================================
+function buildEnglishSpellList(wishes) {
+  return wishes.map((w, idx) => {
+    const raw = (w.spellEn || w.labelEn || "").replace(/,\s*$/, "");
+    // 最後の要素にはカンマを付けず自然な英語にする
+    return idx < wishes.length - 1 ? `${raw}, ` : `${raw} `;
+  });
+}
+
 function startChantAndShowResult() {
   showScreen("chant");
 
   const chantEl = document.getElementById("chant-text");
   const chantEnEl = document.getElementById("chant-text-en");
   const outroEl = document.getElementById("chant-outro");
+
   chantEl.textContent = "";
-  chantEnEl.textContent = "";
+  if (chantEnEl) chantEnEl.textContent = "";
   outroEl.classList.add("hidden");
 
   const phrasesJa = [
@@ -310,7 +296,7 @@ function startChantAndShowResult() {
   ];
   const phrasesEn = [
     "The most ",
-    ...selectedWishes.map(w => w.spellEn + " "),
+    ...buildEnglishSpellList(selectedWishes),
     "Pokémon of all"
   ];
 
@@ -318,18 +304,21 @@ function startChantAndShowResult() {
   const timer = setInterval(() => {
     if (i < phrasesJa.length) {
       chantEl.textContent += phrasesJa[i];
-      chantEnEl.textContent += phrasesEn[i];
+      if (chantEnEl) chantEnEl.textContent += phrasesEn[i];
       i++;
     } else {
       clearInterval(timer);
       outroEl.classList.remove("hidden");
       setTimeout(() => {
         showResult();
-      }, 1100);
+      }, 1200);
     }
   }, 450);
 }
 
+// ==========================================
+// 結果画面の描画：日英併記
+// ==========================================
 async function showResult() {
   const { poke, matched } = findBestPokemon();
   lastResultPokemon = poke;
@@ -364,7 +353,6 @@ async function showResult() {
 
   showScreen("result");
 
-  // 公式の図鑑説明文を非同期で反映
   const { desc, descEn } = await fetchPokemonDescription(poke);
   document.getElementById("result-desc").textContent = desc;
   document.getElementById("result-desc-en").textContent = descEn;
@@ -401,10 +389,16 @@ document.getElementById("btn-reset").addEventListener("click", () => {
   showScreen("start");
 });
 
+// X(Twitter)シェアも日英併記に
 document.getElementById("btn-share").addEventListener("click", () => {
   if (!lastResultPokemon) return;
-  const spellStr = selectedWishes.map(w => w.spell).join("");
-  const text = `鏡よ鏡よ鏡さん、この世で一番${spellStr}ポケモンはだーれ？\n\n🪞鏡の答え：【${lastResultPokemon.name} / ${lastResultPokemon.nameEn}】でした！\n#運命の推しポケモン鏡 #Pokemon`;
+  const spellJa = selectedWishes.map(w => w.spell).join("");
+  const spellEn = buildEnglishSpellList(selectedWishes).join("").trim();
+  const text =
+    `鏡よ鏡よ鏡さん、この世で一番${spellJa}ポケモンはだーれ？\n` +
+    `Mirror, mirror, who is the most ${spellEn} Pokémon of all?\n\n` +
+    `🪞鏡の答え / Answer：【${lastResultPokemon.name} / ${lastResultPokemon.nameEn}】\n` +
+    `#運命の推しポケモン鏡 #PokemonMirror`;
   const url = window.location.href;
   const shareUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`;
   window.open(shareUrl, "_blank");
