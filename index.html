@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>運命の推しポケモン鏡</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-container">
+    <div class="mirror-frame">
+      <div class="mirror-surface">
+
+        <!-- 1. トップ画面 -->
+        <section id="screen-start" class="screen active">
+          <p class="subtitle">〜 魔法の鏡が導く相棒 〜</p>
+          <h1 class="title">運命の推し<br>ポケモン鏡</h1>
+          <p class="description">
+            鏡の問いに答えて、あなたの好みを伝えてください。<br>
+            好きなだけ伝えたら、鏡に聞いてみましょう。<br>
+            あなたの望みに「この世で一番」近しいポケモンを答えます。
+          </p>
+          <button id="btn-start" class="btn-primary">鏡の前に立つ</button>
+        </section>
+
+        <!-- 2. 質問画面 -->
+        <section id="screen-question" class="screen">
+          <div class="progress-info">
+            <span id="question-count">第1問</span>
+            <span id="candidate-hint"></span>
+          </div>
+          <h2 id="question-text" class="question-text"></h2>
+          
+          <div id="choices-container" class="choices-grid"></div>
+          
+          <button id="btn-skip" class="btn-ghost">どれでもない / こだわりなし</button>
+
+          <div class="wishes-box">
+            <div class="wishes-label">あなたのお望み（クリックで取消）</div>
+            <div id="wishes-list" class="wishes-tags">
+              <span class="empty-wish">まだ何も伝えていません</span>
+            </div>
+          </div>
+
+          <button id="btn-ask" class="btn-gold" disabled>鏡に聞く！</button>
+        </section>
+
+        <!-- 3. 詠唱演出画面 -->
+        <section id="screen-chant" class="screen">
+          <div class="chant-box">
+            <p class="chant-intro">鏡よ、鏡よ、鏡さん……</p>
+            <p id="chant-text" class="chant-body"></p>
+            <p id="chant-outro" class="chant-outro hidden">……は、だーれ？</p>
+          </div>
+        </section>
+
+        <!-- 4. 結果画面 -->
+        <section id="screen-result" class="screen">
+          <p class="result-lead">あなたの望みに最も近しいのは……</p>
+          <div class="pokemon-visual">
+            <img id="result-img" src="" alt="" />
+          </div>
+          <h2 id="result-name" class="result-name"></h2>
+          <p id="result-desc" class="result-desc"></p>
+          
+          <div class="matched-box">
+            <div class="matched-label">一致したお望み</div>
+            <div id="result-tags" class="wishes-tags"></div>
+          </div>
+
+          <div class="result-actions">
+            <button id="btn-add-more" class="btn-primary">望みを足して聞き直す</button>
+            <button id="btn-share" class="btn-share">Xで結果をシェア</button>
+            <button id="btn-reset" class="btn-ghost">最初からやり直す</button>
+          </div>
+        </section>
+
+      </div>
+    </div>
+    <footer class="footer">
+      <p>※非公式ファンメイド診断ツールです</p>
+    </footer>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
