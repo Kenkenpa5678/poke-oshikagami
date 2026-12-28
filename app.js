@@ -25,146 +25,119 @@ function showScreen(name) {
 }
 
 // ==========================================
-// PokeAPI（現行GraphQLエンドポイント）から全1,025匹を一括取得
+// 簡易CSVパーサー（引用符対応）
 // ==========================================
-async function fetchGraphQLWithFallback(query) {
-  const endpoints = [
-    "https://graphql.pokeapi.co/v1beta2",
-    "https://beta.pokeapi.co/graphql/v1beta"
-  ];
+function parseCSV(text) {
+  const lines = text.trim().split(/\r?\n/);
+  const headers = lines[0].split(",");
+  const rows = [];
 
-  for (const url of endpoints) {
-    try {
-      const res = await fetch(url, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ query })
-      });
-      if (!res.ok) continue;
-      const json = await res.json();
-      if (json?.data?.pokemon_v2_pokemonspecies?.length > 0) {
-        return json.data.pokemon_v2_pokemonspecies;
+  for (let i = 1; i < lines.length; i++) {
+    const line = lines[i];
+    if (!line) continue;
+    const cols = [];
+    let cur = "";
+    let inQuotes = false;
+
+    for (let j = 0; j < line.length; j++) {
+      const ch = line[j];
+      if (ch === '"') {
+        inQuotes = !inQuotes;
+      } else if (ch === "," && !inQuotes) {
+        cols.push(cur);
+        cur = "";
+      } else {
+        cur += ch;
       }
-    } catch (e) {
-      console.warn(`Endpoint failed: ${url}`, e);
     }
+    cols.push(cur);
+
+    const obj = {};
+    for (let k = 0; k < headers.length; k++) {
+      obj[headers[k]] = cols[k] ?? "";
+    }
+    rows.push(obj);
   }
-  return null;
+  return rows;
 }
 
-async function loadAllPokemonFromAPI() {
+// ==========================================
+// PokeAPI公式GitHubのCSVから全1,025匹を高速一括取得
+// ==========================================
+async function loadAllPokemonFromCSV() {
   const startBtn = document.getElementById("btn-start");
   const originalHTML = startBtn.innerHTML;
   startBtn.disabled = true;
   startBtn.innerHTML = `全ポケモンを読み込み中…<span class="btn-en">Loading All Pokémon...</span>`;
 
-  const query = `
-    query {
-      pokemon_v2_pokemonspecies(order_by: {id: asc}) {
-        id
-        generation_id
-        is_legendary
-        is_mythical
-        evolves_from_species_id
-        pokemon_v2_pokemoncolor { name }
-        pokemon_v2_pokemonshape { name }
-        pokemon_v2_pokemonspeciesnames(where: {language_id: {_in: [1, 9, 11]}}) {
-          language_id
-          name
-        }
-        pokemon_v2_pokemons(limit: 1) {
-          height
-          weight
-          pokemon_v2_pokemontypes {
-            pokemon_v2_type { name }
-          }
-          pokemon_v2_pokemonstats {
-            base_stat
-            pokemon_v2_stat { name }
-          }
-        }
-      }
-    }
-  `;
+  const BASE = "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv";
 
   try {
-    const speciesList = await fetchGraphQLWithFallback(query);
+    const [speciesTxt, namesTxt, pokemonTxt, typesTxt, statsTxt] = await Promise.all([
+      fetch(`${BASE}/pokemon_species.csv`).then(r => r.text()),
+      fetch(`${BASE}/pokemon_species_names.csv`).then(r => r.text()),
+      fetch(`${BASE}/pokemon.csv`).then(r => r.text()),
+      fetch(`${BASE}/pokemon_types.csv`).then(r => r.text()),
+      fetch(`${BASE}/pokemon_stats.csv`).then(r => r.text())
+    ]);
 
-    if (speciesList && speciesList.length > 0) {
-      const starterIds = new Set([
-        1,2,3,4,5,6,7,8,9, 152,153,154,155,156,157,158,159,160,
-        252,253,254,255,256,257,258,259,260, 387,388,389,390,391,392,393,394,395,
-        495,496,497,498,499,500,501,502,503, 650,651,652,653,654,655,656,657,658,
-        722,723,724,725,726,727,728,729,730, 810,811,812,813,814,815,816,817,818,
-        906,907,908,909,910,911,912,913,914
-      ]);
-      const eeveeIds = new Set([133, 134, 135, 136, 196, 197, 470, 471, 700]);
+    const speciesRows = parseCSV(speciesTxt);
+    const nameRows = parseCSV(namesTxt);
+    const pokemonRows = parseCSV(pokemonTxt);
+    const typeRows = parseCSV(typesTxt);
+    const statRows = parseCSV(statsTxt);
 
-      allPokemonList = speciesList.map(sp => {
-        const names = sp.pokemon_v2_pokemonspeciesnames || [];
-        const jaName = (names.find(n => n.language_id === 11) || names.find(n => n.language_id === 1))?.name || `No.${sp.id}`;
-        const enName = names.find(n => n.language_id === 9)?.name || jaName;
+    // 名前マップ（11: 日本語, 1: かな, 9: 英語）
+    const nameMap = new Map();
+    nameRows.forEach(r => {
+      const sid = Number(r.pokemon_species_id);
+      const lid = Number(r.local_language_id);
+      if (lid === 11 || lid === 1 || lid === 9) {
+        if (!nameMap.has(sid)) nameMap.set(sid, {});
+        nameMap.get(sid)[lid] = r.name;
+      }
+    });
 
-        const pokeInfo = sp.pokemon_v2_pokemons?.[0];
-        const height = pokeInfo?.height ?? 10;
-        const weight = pokeInfo?.weight ?? 200;
-        const types = (pokeInfo?.pokemon_v2_pokemontypes || []).map(t => t.pokemon_v2_type.name);
-        const color = sp.pokemon_v2_pokemoncolor?.name || "";
-        const shape = sp.pokemon_v2_pokemonshape?.name || "";
-        const gen = sp.generation_id || 1;
-
-        const stats = {};
-        (pokeInfo?.pokemon_v2_pokemonstats || []).forEach(s => {
-          stats[s.pokemon_v2_stat.name] = s.base_stat;
+    // デフォルトフォルムのポケモン情報マップ（species_id -> pokemon）
+    const defaultPokeMap = new Map();
+    pokemonRows.forEach(r => {
+      const sid = Number(r.species_id);
+      if (r.is_default === "1" || !defaultPokeMap.has(sid)) {
+        defaultPokeMap.set(sid, {
+          pokeId: Number(r.id),
+          height: Number(r.height),
+          weight: Number(r.weight)
         });
+      }
+    });
 
-        const tags = new Set();
+    // タイプマップ（pokemon_id -> type_id[]）
+    const typeMap = new Map();
+    typeRows.forEach(r => {
+      const pid = Number(r.pokemon_id);
+      if (!typeMap.has(pid)) typeMap.set(pid, []);
+      typeMap.get(pid).push(Number(r.type_id));
+    });
 
-        // 1. タイプ
-        if (types.some(t => ["fire", "electric", "dragon"].includes(t))) tags.add("type_hot");
-        if (types.some(t => ["water", "ice", "grass"].includes(t))) tags.add("type_nature");
-        if (types.some(t => ["ghost", "dark", "poison"].includes(t))) tags.add("type_dark");
-        if (types.some(t => ["fairy", "psychic"].includes(t))) tags.add("type_magic");
-        if (types.some(t => ["fighting", "steel", "rock"].includes(t))) tags.add("type_steel_fight");
-        if (types.some(t => ["normal", "ground", "bug", "flying"].includes(t))) tags.add("type_normal");
+    // 種族値マップ（pokemon_id -> { stat_id: base_stat }）
+    const statMap = new Map();
+    statRows.forEach(r => {
+      const pid = Number(r.pokemon_id);
+      if (!statMap.has(pid)) statMap.set(pid, {});
+      statMap.get(pid)[Number(r.stat_id)] = Number(r.base_stat);
+    });
 
-        // 2. 色
-        if (color === "red") tags.add("color_red");
-        if (color === "blue") tags.add("color_blue");
-        if (color === "yellow") tags.add("color_yellow");
-        if (color === "green") tags.add("color_green");
-        if (color === "purple" || color === "pink") tags.add("color_purple_pink");
-        if (["white", "black", "brown", "gray"].includes(color)) tags.add("color_mono");
+    const starterIds = new Set([
+      1,2,3,4,5,6,7,8,9, 152,153,154,155,156,157,158,159,160,
+      252,253,254,255,256,257,258,259,260, 387,388,389,390,391,392,393,394,395,
+      495,496,497,498,499,500,501,502,503, 650,651,652,653,654,655,656,657,658,
+      722,723,724,725,726,727,728,729,730, 810,811,812,813,814,815,816,817,818,
+      906,907,908,909,910,911,912,913,914
+    ]);
+    const eeveeIds = new Set([133, 134, 135, 136, 196, 197, 470, 471, 700]);
 
-        // 3. 大きさ
-        if (height <= 7) tags.add("size_small");
-        else if (height <= 15) tags.add("size_medium");
-        else tags.add("size_large");
-
-        // 4. 体型
-        if (shape === "quadruped") tags.add("shape_animal");
-        if (shape === "humanoid" || shape === "upright") tags.add("shape_humanoid");
-        if (shape === "wings" || shape === "bug-wings" || types.includes("flying")) tags.add("shape_winged");
-        if (shape === "ball" || shape === "blob" || shape === "heads") tags.add("shape_round");
-
-        // 5. 種族値傾向
-        const atk = Math.max(stats["attack"] || 0, stats["special-attack"] || 0);
-        const def = Math.max(stats["hp"] || 0, stats["defense"] || 0, stats["special-defense"] || 0);
-        const spd = stats["speed"] || 0;
-        if (atk >= def && atk >= spd) tags.add("stat_atk");
-        if (def >= atk && def >= spd) tags.add("stat_def");
-        if (spd >= 80 || (spd >= atk && spd >= def)) tags.add("stat_spd");
-
-        // 6. 重さ
-        if (weight <= 150) tags.add("weight_light");
-        else if (weight <= 600) tags.add("weight_mid");
-        else tags.add("weight_heavy");
-
-        // 7. 進化・伝説
-        if (sp.is_legendary || sp.is_mythical) tags.add("evo_legend");
-        else if (sp.evolves_from_species_id) tags.add("evo_evolved");
-        else tags.add("evo_basic");
-
-        // 8. 世代
-        if (gen <= 2) tags.add("gen_1_2");
-        else if (gen <= 4) tags.add("gen
+    // 全ポケモンデータを構築
+    allPokemonList = speciesRows.map(sp => {
+      const id = Number(sp.id);
+      const names = nameMap.get(id) || {};
+      const jaName = names[11] || names[1]
