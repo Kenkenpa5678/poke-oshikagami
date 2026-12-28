@@ -3,91 +3,126 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>運命の推しポケモン鏡 / Destined Pokémon Mirror</title>
+  <title>運命の推しポケモン鏡 / Pokemon Mirror</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <div class="app-container">
-    <div class="mirror-frame">
-      <div class="mirror-surface">
+    <div class="mirror-stand">
 
-        <!-- 1. トップ画面 -->
-        <section id="screen-start" class="screen active">
-          <p class="subtitle">〜 魔法の鏡が導く相棒 〜<span class="en-sub">~ The Magic Mirror Reveals Your Partner ~</span></p>
-          <h1 class="title">運命の推し<br>ポケモン鏡<span class="en-title">Destined Pokémon Mirror</span></h1>
-          <p class="description">
-            鏡の問いに答えて、あなたの好みを伝えてください。<br>
-            好きなだけ伝えたら、鏡に聞いてみましょう。<br>
-            <span class="en-sub">Answer the mirror's questions to share your preferences.<br>Ask the mirror whenever you're ready to reveal your destined Pokémon!</span>
-          </p>
-          <button id="btn-start" class="btn-primary">
-            鏡の前に立つ
-            <span class="btn-en">Step Before the Mirror</span>
-          </button>
-        </section>
-
-        <!-- 2. 質問画面 -->
-        <section id="screen-question" class="screen">
-          <div class="progress-info">
-            <span id="question-count"></span>
-          </div>
-          <h2 id="question-text" class="question-text"></h2>
-          
-          <div id="choices-container" class="choices-grid"></div>
-          
-          <button id="btn-skip" class="btn-ghost">どれでもない / Skip this question</button>
-
-          <div class="wishes-box">
-            <div class="wishes-label">あなたのお望み（タップで取消） / Your Wishes (Tap to remove)</div>
-            <div id="wishes-list" class="wishes-tags">
-              <span class="empty-wish">まだ何も伝えていません / No wishes yet</span>
-            </div>
-          </div>
-
-          <button id="btn-ask" class="btn-gold" disabled>
-            鏡に聞く！
-            <span class="btn-en">Ask the Mirror!</span>
-          </button>
-        </section>
-
-        <!-- 3. 詠唱演出画面 -->
-        <section id="screen-chant" class="screen">
-          <div class="chant-box">
-            <p class="chant-intro">鏡よ、鏡よ、鏡さん……<span class="en-sub">Mirror, mirror, on the wall...</span></p>
-            <p id="chant-text" class="chant-body"></p>
-            <p id="chant-text-en" class="chant-body-en"></p>
-            <p id="chant-outro" class="chant-outro hidden">……は、だーれ？<span class="en-sub">...who is the one for me?</span></p>
-          </div>
-        </section>
-
-        <!-- 4. 結果画面 -->
-        <section id="screen-result" class="screen">
-          <p class="result-lead">あなたの望みに最も近しいのは……<span class="en-sub">The Pokémon closest to your heart is...</span></p>
-          <div class="pokemon-visual">
-            <img id="result-img" src="" alt="" />
-          </div>
-          <h2 id="result-name" class="result-name"></h2>
-          <p id="result-name-en" class="result-name-en"></p>
-          <p id="result-desc" class="result-desc"></p>
-          <p id="result-desc-en" class="result-desc-en"></p>
-          
-          <div class="matched-box">
-            <div class="matched-label">一致したお望み / Matched Wishes</div>
-            <div id="result-tags" class="wishes-tags"></div>
-          </div>
-
-          <div class="result-actions">
-            <button id="btn-add-more" class="btn-primary">
-              望みを足して聞き直す
-              <span class="btn-en">Add More Wishes & Ask Again</span>
-            </button>
-            <button id="btn-share" class="btn-share">Xで結果をシェア / Share on X</button>
-            <button id="btn-reset" class="btn-ghost">最初からやり直す / Start Over</button>
-          </div>
-        </section>
-
+      <!-- 上部：木製半円アーチ -->
+      <div class="wood-arch">
+        <div class="arch-spoke spoke-1"></div>
+        <div class="arch-spoke spoke-2"></div>
+        <div class="arch-spoke spoke-3"></div>
       </div>
+
+      <!-- 上部：赤い看板（Pokemon Mirror） -->
+      <div class="sign-board">
+        <span class="pokeball-icon" aria-hidden="true"></span>
+        <span class="sign-title">Pokemon Mirror</span>
+        <span class="pokeball-icon" aria-hidden="true"></span>
+      </div>
+
+      <!-- 本体：モンスターボールを意識した丸い木製フレーム鏡 -->
+      <div class="mirror-body">
+        <div class="pillar-rivets left-rivets" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </div>
+        <div class="pillar-rivets right-rivets" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </div>
+
+        <div class="mirror-frame">
+          <div class="mirror-surface">
+
+            <!-- 1. トップ画面 -->
+            <section id="screen-start" class="screen active">
+              <p class="subtitle">〜 魔法の鏡が導く相棒 〜<span class="en-sub">~ The Magic Mirror Reveals Your Partner ~</span></p>
+              <h1 class="title">運命の推し<br>ポケモン鏡<span class="en-title">Destined Pokémon Mirror</span></h1>
+              <p class="description">
+                鏡の問いに答えて、あなたの好みを伝えてください。<br>
+                好きなだけ伝えたら、鏡に聞いてみましょう。<br>
+                <span class="en-sub">Answer the mirror's questions to share your preferences.<br>Ask the mirror whenever you're ready!</span>
+              </p>
+              <button id="btn-start" class="btn-primary">
+                鏡の前に立つ
+                <span class="btn-en">Step Before the Mirror</span>
+              </button>
+            </section>
+
+            <!-- 2. 質問画面 -->
+            <section id="screen-question" class="screen">
+              <div class="progress-info">
+                <span id="question-count"></span>
+              </div>
+              <h2 id="question-text" class="question-text"></h2>
+              
+              <div id="choices-container" class="choices-grid"></div>
+              
+              <button id="btn-skip" class="btn-ghost">どれでもない / Skip this question</button>
+
+              <div class="wishes-box">
+                <div class="wishes-label">あなたのお望み（タップで取消） / Your Wishes</div>
+                <div id="wishes-list" class="wishes-tags">
+                  <span class="empty-wish">まだ何も伝えていません / No wishes yet</span>
+                </div>
+              </div>
+
+              <button id="btn-ask" class="btn-gold" disabled>
+                鏡に聞く！
+                <span class="btn-en">Ask the Mirror!</span>
+              </button>
+            </section>
+
+            <!-- 3. 詠唱演出画面 -->
+            <section id="screen-chant" class="screen">
+              <div class="chant-box">
+                <p class="chant-intro">鏡よ、鏡よ、鏡さん……<span class="en-sub">Mirror, mirror, on the wall...</span></p>
+                <p id="chant-text" class="chant-body"></p>
+                <p id="chant-text-en" class="chant-body-en"></p>
+                <p id="chant-outro" class="chant-outro hidden">……は、だーれ？<span class="en-sub">...who is the one for me?</span></p>
+              </div>
+            </section>
+
+            <!-- 4. 結果画面 -->
+            <section id="screen-result" class="screen">
+              <p class="result-lead">あなたの望みに最も近しいのは……<span class="en-sub">The Pokémon closest to your heart is...</span></p>
+              <div class="pokemon-visual">
+                <img id="result-img" src="" alt="" />
+              </div>
+              <h2 id="result-name" class="result-name"></h2>
+              <p id="result-name-en" class="result-name-en"></p>
+              <p id="result-desc" class="result-desc"></p>
+              <p id="result-desc-en" class="result-desc-en"></p>
+              
+              <div class="matched-box">
+                <div class="matched-label">一致したお望み / Matched Wishes</div>
+                <div id="result-tags" class="wishes-tags"></div>
+              </div>
+
+              <div class="result-actions">
+                <button id="btn-add-more" class="btn-primary">
+                  望みを足して聞き直す
+                  <span class="btn-en">Add More Wishes & Ask Again</span>
+                </button>
+                <button id="btn-share" class="btn-share">Xで結果をシェア / Share on X</button>
+                <button id="btn-reset" class="btn-ghost">最初からやり直す / Start Over</button>
+              </div>
+            </section>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- 下部：木製台座 -->
+      <div class="mirror-base">
+        <div class="base-top"></div>
+        <div class="base-bottom"></div>
+      </div>
+
     </div>
+
     <footer class="footer">
       <p>※非公式ファンメイド診断ツールです / Unofficial fan-made app</p>
     </footer>
