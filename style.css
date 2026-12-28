@@ -5,7 +5,6 @@
   --gold-dark: #9c7a24;
   --text-main: #f4f1ea;
   --text-muted: #a69ec2;
-  --accent: #7f5af0;
 }
 
 * {
@@ -15,7 +14,7 @@
 }
 
 body {
-  font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
+  font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", Georgia, serif;
   background: var(--bg-dark);
   background-image: radial-gradient(circle at top, #271e3f 0%, #0f0d17 100%);
   color: var(--text-main);
@@ -28,7 +27,7 @@ body {
 
 .app-container {
   width: 100%;
-  max-width: 480px;
+  max-width: 500px;
 }
 
 /* 魔法の鏡フレーム */
@@ -43,8 +42,8 @@ body {
   background: var(--mirror-bg);
   border: 2px solid rgba(255, 236, 179, 0.35);
   border-radius: 170px 170px 20px 20px;
-  padding: 48px 24px 28px;
-  min-height: 580px;
+  padding: 46px 22px 26px;
+  min-height: 600px;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -69,26 +68,48 @@ body {
   to { opacity: 1; transform: translateY(0); }
 }
 
+/* 英語サブテキスト共通 */
+.en-sub {
+  display: block;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 0.76rem;
+  color: #b7aed4;
+  margin-top: 4px;
+  letter-spacing: 0.03em;
+  line-height: 1.45;
+  font-weight: normal;
+}
+
+.en-title {
+  display: block;
+  font-family: Georgia, serif;
+  font-size: 0.95rem;
+  color: var(--gold);
+  letter-spacing: 0.12em;
+  margin-top: 8px;
+  font-weight: normal;
+}
+
 .subtitle {
   color: var(--gold);
   font-size: 0.85rem;
-  letter-spacing: 0.15em;
+  letter-spacing: 0.12em;
   margin-bottom: 12px;
 }
 
 .title {
-  font-size: 2rem;
-  line-height: 1.35;
+  font-size: 1.9rem;
+  line-height: 1.3;
   color: #fff;
   text-shadow: 0 0 15px rgba(229, 193, 88, 0.5);
-  margin-bottom: 24px;
+  margin-bottom: 20px;
 }
 
 .description {
-  font-size: 0.92rem;
-  line-height: 1.8;
+  font-size: 0.88rem;
+  line-height: 1.75;
   color: var(--text-muted);
-  margin-bottom: 36px;
+  margin-bottom: 30px;
 }
 
 /* ボタン類 */
@@ -99,17 +120,26 @@ button {
   transition: all 0.2s ease;
 }
 
+.btn-en {
+  display: block;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 0.72rem;
+  font-weight: normal;
+  opacity: 0.88;
+  margin-top: 2px;
+}
+
 .btn-primary {
   background: linear-gradient(135deg, #6b4ce6, #4a2fb8);
   color: #fff;
-  padding: 14px 32px;
+  padding: 12px 28px;
   border-radius: 999px;
-  font-size: 1rem;
+  font-size: 0.96rem;
   font-weight: bold;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   box-shadow: 0 4px 15px rgba(107, 76, 230, 0.4);
   width: 100%;
-  max-width: 280px;
+  max-width: 290px;
 }
 
 .btn-primary:hover {
@@ -120,11 +150,11 @@ button {
 .btn-gold {
   background: linear-gradient(135deg, var(--gold), #c79a2b);
   color: #1a1508;
-  padding: 14px 32px;
+  padding: 12px 28px;
   border-radius: 999px;
-  font-size: 1.05rem;
+  font-size: 1rem;
   font-weight: bold;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   width: 100%;
   margin-top: 14px;
   box-shadow: 0 4px 15px rgba(229, 193, 88, 0.35);
@@ -139,10 +169,10 @@ button {
 .btn-ghost {
   background: transparent;
   color: var(--text-muted);
-  font-size: 0.85rem;
-  padding: 8px 16px;
+  font-size: 0.8rem;
+  padding: 8px 14px;
   text-decoration: underline;
-  margin-top: 8px;
+  margin-top: 6px;
 }
 
 .btn-ghost:hover {
@@ -154,33 +184,40 @@ button {
   font-size: 0.8rem;
   color: var(--gold);
   margin-bottom: 10px;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
 }
 
 .question-text {
-  font-size: 1.2rem;
-  line-height: 1.5;
-  margin-bottom: 20px;
-  min-height: 3.6rem;
-  display: flex;
-  align-items: center;
+  font-size: 1.12rem;
+  line-height: 1.45;
+  margin-bottom: 18px;
+  min-height: 3.4rem;
 }
 
 .choices-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 10px;
+  gap: 8px;
   width: 100%;
-  margin-bottom: 8px;
+  margin-bottom: 6px;
 }
 
 .choice-btn {
   background: rgba(255, 255, 255, 0.08);
   border: 1px solid rgba(229, 193, 88, 0.3);
   color: var(--text-main);
-  padding: 12px 10px;
+  padding: 10px 8px;
   border-radius: 12px;
-  font-size: 0.9rem;
+  font-size: 0.86rem;
+  line-height: 1.3;
+}
+
+.choice-btn .choice-en {
+  display: block;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 0.68rem;
+  color: #c9c1e3;
+  margin-top: 3px;
 }
 
 .choice-btn:hover {
@@ -194,12 +231,12 @@ button {
   background: rgba(0, 0, 0, 0.3);
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 12px;
-  padding: 12px;
-  margin-top: 16px;
+  padding: 10px 12px;
+  margin-top: 14px;
 }
 
 .wishes-label, .matched-label {
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   color: var(--text-muted);
   margin-bottom: 8px;
 }
@@ -215,7 +252,7 @@ button {
   background: rgba(229, 193, 88, 0.18);
   border: 1px solid rgba(229, 193, 88, 0.5);
   color: #ffe9a8;
-  font-size: 0.78rem;
+  font-size: 0.74rem;
   padding: 4px 10px;
   border-radius: 999px;
   cursor: pointer;
@@ -227,32 +264,41 @@ button {
 }
 
 .empty-wish {
-  font-size: 0.8rem;
+  font-size: 0.76rem;
   color: #6f6887;
 }
 
 /* 詠唱演出 */
 .chant-box {
-  padding: 20px 10px;
-  line-height: 2;
+  padding: 16px 8px;
+  line-height: 1.85;
 }
 
 .chant-intro {
   color: var(--gold);
-  font-size: 1.1rem;
+  font-size: 1.05rem;
   margin-bottom: 16px;
 }
 
 .chant-body {
-  font-size: 1.15rem;
+  font-size: 1.1rem;
   color: #fff;
   text-shadow: 0 0 12px rgba(177, 148, 255, 0.8);
-  min-height: 80px;
+  min-height: 60px;
+}
+
+.chant-body-en {
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: 0.88rem;
+  color: #d6ccf5;
+  margin-top: 10px;
+  min-height: 40px;
 }
 
 .chant-outro {
   color: var(--gold);
-  font-size: 1.15rem;
+  font-size: 1.1rem;
   margin-top: 16px;
   transition: opacity 0.6s ease;
 }
@@ -265,22 +311,22 @@ button {
 .result-lead {
   font-size: 0.85rem;
   color: var(--gold);
-  margin-bottom: 10px;
+  margin-bottom: 8px;
 }
 
 .pokemon-visual {
-  width: 170px;
-  height: 170px;
+  width: 165px;
+  height: 165px;
   background: radial-gradient(circle, rgba(229, 193, 88, 0.25) 0%, transparent 70%);
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 10px;
+  margin-bottom: 6px;
 }
 
 .pokemon-visual img {
-  width: 155px;
-  height: 155px;
+  width: 150px;
+  height: 150px;
   object-fit: contain;
   filter: drop-shadow(0 6px 15px rgba(0, 0, 0, 0.6));
   animation: float 3s ease-in-out infinite;
@@ -292,36 +338,51 @@ button {
 }
 
 .result-name {
-  font-size: 1.7rem;
+  font-size: 1.65rem;
   color: #fff;
   text-shadow: 0 0 12px rgba(229, 193, 88, 0.5);
-  margin-bottom: 8px;
+}
+
+.result-name-en {
+  font-family: Georgia, serif;
+  font-size: 0.95rem;
+  color: var(--gold);
+  letter-spacing: 0.08em;
+  margin-bottom: 10px;
 }
 
 .result-desc {
-  font-size: 0.88rem;
+  font-size: 0.85rem;
+  color: var(--text-main);
+  line-height: 1.55;
+}
+
+.result-desc-en {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 0.76rem;
   color: var(--text-muted);
-  line-height: 1.6;
+  line-height: 1.5;
+  margin-top: 4px;
 }
 
 .result-actions {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   width: 100%;
-  margin-top: 18px;
+  margin-top: 16px;
 }
 
 .btn-share {
   background: #0f1419;
   border: 1px solid rgba(255, 255, 255, 0.3);
   color: #fff;
-  padding: 10px 24px;
+  padding: 10px 22px;
   border-radius: 999px;
-  font-size: 0.9rem;
+  font-size: 0.85rem;
   width: 100%;
-  max-width: 280px;
+  max-width: 290px;
 }
 
 .btn-share:hover {
