@@ -1,4 +1,4 @@
-// 状態管理（万が一data.jsが古くても落ちない安全設計）
+// 状態管理
 let allPokemonList = typeof POKEMON_DATA !== "undefined" ? [...POKEMON_DATA] : [];
 let selectedWishes = [];
 let askedQuestionIds = new Set();
@@ -26,7 +26,6 @@ function showScreen(name) {
   if (screens[name]) screens[name].classList.add("active");
 }
 
-// トップ画面に読み込みステータスを表示するバッジ
 function setStatusBadge(text, color = "#91302e") {
   const descEl = document.querySelector("#screen-start .description");
   if (!descEl) return;
@@ -39,6 +38,27 @@ function setStatusBadge(text, color = "#91302e") {
   }
   badge.style.color = color;
   badge.textContent = text;
+}
+
+// 質問画面にエラーメッセージを表示する関数
+function showChoiceError(msgJa, msgEn) {
+  let errEl = document.getElementById("choice-error-msg");
+  if (!errEl) {
+    errEl = document.createElement("div");
+    errEl.id = "choice-error-msg";
+    errEl.style.cssText =
+      "width:100%; margin:6px 0 4px; padding:8px 10px; border-radius:10px; " +
+      "background:rgba(184,37,37,0.1); border:1px solid rgba(184,37,37,0.4); " +
+      "color:#b82525; font-size:0.78rem; font-weight:bold; line-height:1.4;";
+    elChoices.parentNode.insertBefore(errEl, elChoices.nextSibling);
+  }
+  errEl.innerHTML = `⚠️ ${msgJa}<span class="en-sub" style="color:#b82525;">${msgEn}</span>`;
+  errEl.style.display = "block";
+}
+
+function clearChoiceError() {
+  const errEl = document.getElementById("choice-error-msg");
+  if (errEl) errEl.style.display = "none";
 }
 
 // ==========================================
@@ -80,7 +100,7 @@ function parseCSV(text) {
 }
 
 // ==========================================
-// PokeAPI公式GitHubのCSVから全1,025匹を一括取得（ボタンはロックしない）
+// PokeAPI公式GitHubのCSVから全1,025匹を一括取得
 // ==========================================
 async function loadAllPokemonFromCSV() {
   setStatusBadge("⏳ 全ポケモンを読み込み中… / Loading All Pokémon...", "#6e554b");
@@ -218,7 +238,6 @@ async function loadAllPokemonFromCSV() {
 
     setStatusBadge(`✨ 全${allPokemonList.length}匹収録 / ${allPokemonList.length} Pokémon Ready!`, "#91302e");
 
-    // すでに質問画面を開いていた場合は候補数を更新
     if (screens.question && screens.question.classList.contains("active")) {
       loadNextQuestion();
     }
@@ -259,6 +278,7 @@ function getExactMatchCount(extraTag = null) {
 // 質問・エラー処理ロジック
 // ==========================================
 function loadNextQuestion() {
+  clearChoiceError();
   const remaining = QUESTIONS.filter(q => !askedQuestionIds.has(q.id));
   const matchCount = getExactMatchCount();
 
@@ -295,19 +315,45 @@ function loadNextQuestion() {
   elQuestionText.innerHTML = `${currentQuestion.text}<span class="en-sub">${currentQuestion.textEn}</span>`;
 
   elChoices.innerHTML = "";
+  let availableCount = 0;
+
   currentQuestion.choices.forEach(choice => {
     const nextCount = getExactMatchCount(choice.tag);
     const btn = document.createElement("button");
     btn.className = "choice-btn";
-    if (nextCount === 0) btn.style.opacity = "0.45";
-    btn.innerHTML = `${choice.label}<span class="choice-en">${choice.labelEn} (${nextCount})</span>`;
-    btn.addEventListener("click", () => {
-      addWish(choice);
-      askedQuestionIds.add(currentQuestion.id);
-      loadNextQuestion();
-    });
+
+    if (nextCount === 0) {
+      // 0匹になる選択肢はグレーアウトし、押しても選べずエラー表示にする
+      btn.style.opacity = "0.4";
+      btn.style.cursor = "not-allowed";
+      btn.style.borderStyle = "dashed";
+      btn.innerHTML = `${choice.label}<span class="choice-en">${choice.labelEn} (0)</span>`;
+      btn.addEventListener("click", () => {
+        showChoiceError(
+          `「${choice.label}」に該当するポケモンは存在しません！別の選択肢を選んでください。`,
+          `No matching Pokémon exists for "${choice.labelEn}"! Please choose another option.`
+        );
+      });
+    } else {
+      availableCount++;
+      btn.innerHTML = `${choice.label}<span class="choice-en">${choice.labelEn} (${nextCount})</span>`;
+      btn.addEventListener("click", () => {
+        clearChoiceError();
+        addWish(choice);
+        askedQuestionIds.add(currentQuestion.id);
+        loadNextQuestion();
+      });
+    }
     elChoices.appendChild(btn);
   });
+
+  // この質問の選択肢がすべて0匹だった場合は自動でエラー表示
+  if (availableCount === 0) {
+    showChoiceError(
+      "この質問で選べる該当ポケモンは存在しません。「スキップ」か「鏡に聞く！」を押してください。",
+      "No matching Pokémon for any option here. Please skip or ask the mirror!"
+    );
+  }
 }
 
 function addWish(choice) {
@@ -471,7 +517,7 @@ async function showResult() {
   document.getElementById("result-desc-en").textContent = descEn;
 }
 
-// イベントリスナー登録（最優先で登録し、絶対に反応するようにする）
+// イベントリスナー登録
 document.getElementById("btn-start").addEventListener("click", () => {
   renderWishes();
   showScreen("question");
@@ -480,6 +526,7 @@ document.getElementById("btn-start").addEventListener("click", () => {
 
 document.getElementById("btn-skip").addEventListener("click", () => {
   if (currentQuestion) {
+    clearChoiceError();
     askedQuestionIds.add(currentQuestion.id);
     loadNextQuestion();
   }
@@ -501,6 +548,7 @@ document.getElementById("btn-add-more").addEventListener("click", () => {
 document.getElementById("btn-reset").addEventListener("click", () => {
   selectedWishes = [];
   askedQuestionIds.clear();
+  clearChoiceError();
   renderWishes();
   showScreen("start");
 });
