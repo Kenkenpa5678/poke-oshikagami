@@ -56,7 +56,7 @@ body {
 .mirror-frame {
   position: relative;
   width: 100%;
-  padding: 18px 16px 20px;
+  padding: 68px 16px 20px;
   border-radius: 56px;
   background: linear-gradient(
     to bottom,
@@ -95,7 +95,7 @@ body {
   background: radial-gradient(circle at 30% 15%, #ffffff 0%, var(--mirror-surface) 58%, #f4ece0 100%);
   border: 2px solid var(--gold);
   border-radius: 42px;
-  padding: 36px 20px 26px;
+  padding: 26px 20px 26px;
   box-shadow: inset 0 2px 12px rgba(155, 118, 72, 0.16);
 }
 
@@ -531,12 +531,12 @@ body {
 
 @media (max-width: 380px) {
   .mirror-frame {
-    padding: 16px 10px 16px;
+    padding: 68px 10px 16px;
     border-radius: 44px;
   }
 
   .mirror-inner {
-    padding: 32px 14px 20px;
+    padding: 26px 14px 20px;
     border-radius: 34px;
   }
 
