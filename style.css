@@ -1,12 +1,22 @@
 :root {
-  --wood-light: #b67a5e;
-  --wood-mid: #9a5e44;
-  --wood-dark: #74412c;
-  --sign-red: #91302e;
-  --sign-red-dark: #6d201f;
-  --gold: #e6c36a;
-  --text-main: #3a261e;
-  --text-muted: #6e554b;
+  --bg-top: #f7efe4;
+  --bg-bottom: #e7d5be;
+  --ball-red: #b5332d;
+  --ball-red-dark: #8e231e;
+  --ball-band: #2e2420;
+  --cream: #fcf7f0;
+  --mirror-surface: #fffdf9;
+  --gold: #c9a45c;
+  --gold-light: #e7cfa0;
+  --wood-light: #9b6c46;
+  --wood-mid: #744c2e;
+  --wood-dark: #4f311c;
+  --ink: #382a23;
+  --ink-sub: #745f55;
+  --tag-bg: #f3e4e1;
+  --tag-border: #d9b4ae;
+  --tag-text: #852b27;
+  --x-bg: #1f1c1b;
 }
 
 * {
@@ -16,213 +26,106 @@
 }
 
 body {
-  font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", Georgia, serif;
-  background: radial-gradient(circle at top, #f7f1e8 0%, #e5d8c8 100%);
-  color: var(--text-main);
   min-height: 100vh;
+  font-family: "Hiragino Maru Gothic ProN", "Yu Gothic", "Meiryo", -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--ink);
+  background: radial-gradient(circle at top, var(--bg-top), var(--bg-bottom));
   display: flex;
   justify-content: center;
-  align-items: center;
-  padding: 20px 14px;
+  align-items: flex-start;
+  padding: 20px 12px 32px;
+  line-height: 1.5;
 }
 
-.app-container {
+.app-shell {
   width: 100%;
-  max-width: 500px;
-}
-
-.mirror-stand {
+  max-width: 460px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  filter: drop-shadow(0 16px 28px rgba(68, 39, 25, 0.28));
 }
 
-/* 1. 上部の木製半円アーチ */
-.wood-arch {
-  width: 66%;
-  height: 54px;
-  background: #422b23;
-  border: 9px solid var(--wood-mid);
-  border-bottom: none;
-  border-radius: 140px 140px 0 0;
-  position: relative;
-  overflow: hidden;
-  box-shadow: inset 0 4px 10px rgba(0, 0, 0, 0.45);
-}
-
-.arch-spoke {
-  position: absolute;
-  bottom: 0;
-  left: 50%;
-  width: 9px;
-  height: 120%;
-  background: linear-gradient(90deg, var(--wood-light), var(--wood-dark));
-  transform-origin: bottom center;
-}
-
-.spoke-1 { transform: translateX(-50%) rotate(-38deg); }
-.spoke-2 { transform: translateX(-50%) rotate(0deg); }
-.spoke-3 { transform: translateX(-50%) rotate(38deg); }
-
-/* 2. 赤い看板（Pokemon Mirror） */
-.sign-board {
-  width: 96%;
-  background: linear-gradient(180deg, var(--sign-red) 0%, var(--sign-red-dark) 100%);
-  border-top: 8px solid var(--wood-light);
-  border-bottom: 8px solid var(--wood-mid);
-  border-left: 5px solid var(--wood-dark);
-  border-right: 5px solid var(--wood-dark);
-  border-radius: 8px;
-  padding: 12px 16px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
-  position: relative;
-  z-index: 3;
-}
-
-.sign-title {
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 1.5rem;
-  font-weight: bold;
-  color: #fffaf2;
-  letter-spacing: 0.06em;
-  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.45);
-}
-
-/* 看板両サイドのモンスターボール風ボタン */
-.pokeball-icon {
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  background: linear-gradient(180deg, #d86c5c 0% 45%, #4a261d 45% 55%, #f5e6d8 55% 100%);
-  border: 2px solid #4a261d;
-  position: relative;
-  flex-shrink: 0;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
-}
-
-.pokeball-icon::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 8px;
-  height: 8px;
-  background: #fffaf2;
-  border: 2px solid #4a261d;
-  border-radius: 50%;
-  transform: translate(-50%, -50%);
-}
-
-/* 3. 鏡本体エリア */
-.mirror-body {
-  width: 90%;
-  position: relative;
-  padding: 16px 14px;
-  background: linear-gradient(90deg,
-    var(--wood-mid) 0%, var(--wood-light) 3%, var(--wood-dark) 5%,
-    transparent 5%, transparent 95%,
-    var(--wood-dark) 95%, var(--wood-light) 97%, var(--wood-mid) 100%
-  );
-  display: flex;
-  justify-content: center;
-}
-
-/* 左右の柱のゴールド鋲 */
-.pillar-rivets {
-  position: absolute;
-  top: 24px;
-  bottom: 24px;
-  width: 10px;
+.mirror-assembly {
+  width: 100%;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
   align-items: center;
-  z-index: 2;
 }
 
-.left-rivets { left: 4px; }
-.right-rivets { right: 4px; }
-
-.pillar-rivets span {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 30% 30%, #fff3c4, var(--gold), #8f6b1e);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
-}
-
-/* モンスターボールを意識した丸い木製フレーム */
+/* モンスターボール風の丸みを帯びた鏡フレーム */
 .mirror-frame {
+  position: relative;
   width: 100%;
-  background: linear-gradient(145deg, var(--wood-light), var(--wood-mid), var(--wood-dark));
-  padding: 12px;
-  border-radius: 220px;
+  padding: 18px 16px 20px;
+  border-radius: 56px;
+  background: linear-gradient(
+    to bottom,
+    var(--ball-red) 0%,
+    var(--ball-red-dark) 52px,
+    var(--ball-band) 52px,
+    var(--ball-band) 62px,
+    var(--cream) 62px,
+    #efe3d3 100%
+  );
+  border: 4px solid var(--wood-mid);
   box-shadow:
-    inset 0 2px 4px rgba(255, 255, 255, 0.25),
-    0 8px 20px rgba(58, 32, 20, 0.35);
+    inset 0 0 0 3px var(--gold-light),
+    0 18px 34px rgba(64, 39, 22, 0.22),
+    0 4px 10px rgba(64, 39, 22, 0.14);
 }
 
-/* 鏡面（うっすらモンスターボールの境界ライン＆ガラス反射） */
-.mirror-surface {
-  background:
-    linear-gradient(135deg, rgba(255, 255, 255, 0.65) 0%, rgba(255, 255, 255, 0) 35%),
-    linear-gradient(180deg,
-      rgba(184, 65, 62, 0.14) 0% 48%,
-      rgba(116, 65, 44, 0.12) 48% 52%,
-      rgba(255, 255, 255, 0.92) 52% 100%
-    ),
-    #f6f8fa;
-  border: 3px solid rgba(255, 255, 255, 0.8);
-  border-radius: 208px;
-  padding: 46px 26px 42px;
-  min-height: 540px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  position: relative;
-  overflow: hidden;
-  box-shadow: inset 0 4px 16px rgba(60, 40, 30, 0.15);
-}
-
-/* 4. 下部の木製台座 */
-.mirror-base {
-  width: 98%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  margin-top: -4px;
-  position: relative;
+/* 上部のモンスターボール風留め具 */
+.pokeball-clasp {
+  position: absolute;
+  top: 41px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #ffffff, #ebe3d6);
+  border: 5px solid var(--ball-band);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
   z-index: 3;
 }
 
-.base-top {
-  width: 94%;
-  height: 18px;
-  background: linear-gradient(180deg, var(--wood-light) 0%, var(--wood-mid) 100%);
-  border-radius: 6px 6px 0 0;
-  border-top: 2px solid #cfa086;
-}
-
-.base-bottom {
+/* 内側の鏡面 */
+.mirror-inner {
   width: 100%;
-  height: 20px;
-  background: linear-gradient(180deg, var(--sign-red) 0%, var(--wood-dark) 100%);
-  border-radius: 4px 4px 8px 8px;
-  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.25);
+  background: radial-gradient(circle at 30% 15%, #ffffff 0%, var(--mirror-surface) 58%, #f4ece0 100%);
+  border: 2px solid var(--gold);
+  border-radius: 42px;
+  padding: 36px 20px 26px;
+  box-shadow: inset 0 2px 12px rgba(155, 118, 72, 0.16);
 }
 
-/* 各画面共通 */
+/* クラシックな木製スタンド */
+.mirror-stand-neck {
+  width: 72px;
+  height: 22px;
+  background: linear-gradient(90deg, var(--wood-dark), var(--wood-light) 40%, var(--wood-mid) 75%, var(--wood-dark));
+  border-left: 2px solid var(--wood-dark);
+  border-right: 2px solid var(--wood-dark);
+  box-shadow: inset 0 4px 8px rgba(0, 0, 0, 0.25);
+}
+
+.mirror-stand-base {
+  width: 210px;
+  height: 20px;
+  border-radius: 14px 14px 8px 8px;
+  background: linear-gradient(180deg, var(--wood-light) 0%, var(--wood-mid) 55%, var(--wood-dark) 100%);
+  border: 2px solid var(--wood-dark);
+  box-shadow: 0 8px 16px rgba(56, 33, 18, 0.28);
+}
+
+/* 画面切替 */
 .screen {
   display: none;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  animation: fadeIn 0.45s ease;
+  width: 100%;
+  animation: fadeIn 0.3s ease;
 }
 
 .screen.active {
@@ -230,344 +133,414 @@ body {
 }
 
 @keyframes fadeIn {
-  from { opacity: 0; transform: translateY(6px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
+.hidden {
+  display: none !important;
+}
+
+/* 共通英語サブ表記 */
 .en-sub {
   display: block;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  font-size: 0.74rem;
-  color: var(--text-muted);
   margin-top: 3px;
-  line-height: 1.4;
+  font-size: 0.74rem;
   font-weight: normal;
+  color: var(--ink-sub);
+  line-height: 1.35;
 }
 
-.en-title {
-  display: block;
-  font-family: Georgia, serif;
-  font-size: 0.9rem;
-  color: var(--sign-red);
-  letter-spacing: 0.08em;
-  margin-top: 6px;
-  font-weight: normal;
-}
-
-.subtitle {
-  color: var(--sign-red);
-  font-size: 0.82rem;
+/* 1. トップ画面 */
+.eyebrow {
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  color: var(--gold);
   font-weight: bold;
-  letter-spacing: 0.1em;
-  margin-bottom: 10px;
+  margin-bottom: 6px;
 }
 
-.title {
-  font-size: 1.8rem;
+.app-title {
+  font-family: "Hiragino Mincho ProN", "Yu Mincho", "MS PMincho", Georgia, serif;
+  font-size: 1.65rem;
   line-height: 1.3;
-  color: var(--text-main);
-  margin-bottom: 16px;
+  color: var(--ball-red-dark);
+  margin-bottom: 12px;
+}
+
+.title-en {
+  display: block;
+  margin-top: 4px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1rem;
+  font-weight: normal;
+  color: var(--ink-sub);
+  letter-spacing: 0.04em;
+}
+
+.mirror-emblem {
+  width: 104px;
+  height: 104px;
+  margin: 6px auto 14px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 25%, #fffef9, #f1e6d6 70%, #e5d2b5);
+  border: 3px solid var(--gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3rem;
+  box-shadow: inset 0 2px 10px rgba(255, 255, 255, 0.9), 0 6px 14px rgba(105, 76, 48, 0.16);
 }
 
 .description {
-  font-size: 0.84rem;
-  line-height: 1.7;
-  color: var(--text-muted);
-  margin-bottom: 24px;
+  font-size: 0.9rem;
+  margin-bottom: 20px;
+  color: var(--ink);
 }
 
-/* ボタン類 */
-button {
-  font-family: inherit;
-  cursor: pointer;
-  border: none;
-  transition: all 0.2s ease;
+/* 2. 質問画面 */
+.progress-row {
+  margin-bottom: 10px;
 }
 
-.btn-en {
-  display: block;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  font-size: 0.7rem;
-  font-weight: normal;
-  opacity: 0.9;
-  margin-top: 2px;
-}
-
-.btn-primary {
-  background: linear-gradient(135deg, var(--sign-red), var(--sign-red-dark));
-  color: #fffaf2;
-  padding: 12px 24px;
+.question-badge {
+  display: inline-block;
+  padding: 4px 12px;
   border-radius: 999px;
-  font-size: 0.94rem;
+  background: var(--tag-bg);
+  border: 1px solid var(--tag-border);
+  color: var(--tag-text);
+  font-size: 0.76rem;
   font-weight: bold;
-  letter-spacing: 0.05em;
-  box-shadow: 0 4px 12px rgba(145, 48, 46, 0.35);
-  width: 100%;
-  max-width: 260px;
-}
-
-.btn-primary:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(145, 48, 46, 0.45);
-}
-
-.btn-gold {
-  background: linear-gradient(135deg, #d8a93e, #b58322);
-  color: #fff;
-  padding: 11px 24px;
-  border-radius: 999px;
-  font-size: 0.96rem;
-  font-weight: bold;
-  letter-spacing: 0.06em;
-  width: 100%;
-  max-width: 260px;
-  margin-top: 12px;
-  box-shadow: 0 4px 12px rgba(181, 131, 34, 0.35);
-}
-
-.btn-gold:disabled {
-  opacity: 0.35;
-  cursor: not-allowed;
-  transform: none;
-}
-
-.btn-ghost {
-  background: transparent;
-  color: var(--text-muted);
-  font-size: 0.78rem;
-  padding: 6px 12px;
-  text-decoration: underline;
-  margin-top: 6px;
-}
-
-.btn-ghost:hover {
-  color: var(--sign-red);
-}
-
-/* 質問画面 */
-.progress-info {
-  font-size: 0.78rem;
-  font-weight: bold;
-  color: var(--sign-red);
-  margin-bottom: 8px;
 }
 
 .question-text {
   font-size: 1.05rem;
   line-height: 1.45;
   margin-bottom: 14px;
-  color: var(--text-main);
+  color: var(--ink);
 }
 
-.choices-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
+.choices-list {
   width: 100%;
-  margin-bottom: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 8px;
 }
 
 .choice-btn {
-  background: rgba(255, 255, 255, 0.85);
-  border: 1.5px solid rgba(154, 94, 68, 0.35);
-  color: var(--text-main);
-  padding: 9px 6px;
-  border-radius: 12px;
-  font-size: 0.82rem;
-  line-height: 1.3;
-  box-shadow: 0 2px 6px rgba(60, 40, 30, 0.06);
-}
-
-.choice-btn .choice-en {
-  display: block;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  font-size: 0.66rem;
-  color: var(--text-muted);
-  margin-top: 2px;
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 14px;
+  border: 1.5px solid #d7c3aa;
+  background: #ffffff;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: bold;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease;
+  box-shadow: 0 2px 5px rgba(84, 58, 36, 0.06);
 }
 
 .choice-btn:hover {
-  background: #fff3eb;
-  border-color: var(--sign-red);
+  border-color: var(--ball-red);
+  background: #fff7f5;
+  transform: translateY(-1px);
 }
 
-/* お望みエリア */
-.wishes-box, .matched-box {
+.choice-btn:active {
+  transform: translateY(0);
+}
+
+.choice-en {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.72rem;
+  font-weight: normal;
+  color: var(--ink-sub);
+}
+
+.question-sub-actions {
+  margin: 6px 0 12px;
+}
+
+.btn-link {
+  background: none;
+  border: none;
+  color: var(--ink-sub);
+  font-family: inherit;
+  font-size: 0.78rem;
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 4px 8px;
+}
+
+.btn-link:hover {
+  color: var(--ball-red-dark);
+}
+
+/* 選択中のお望みタグ領域 */
+.wishes-panel {
   width: 100%;
-  background: rgba(255, 250, 244, 0.75);
-  border: 1px solid rgba(154, 94, 68, 0.25);
+  padding: 10px 12px;
+  margin-bottom: 14px;
   border-radius: 14px;
-  padding: 9px 10px;
-  margin-top: 12px;
+  background: #f9f3ea;
+  border: 1px dashed #d6bf9f;
 }
 
-.wishes-label, .matched-label {
-  font-size: 0.7rem;
-  color: var(--text-muted);
+.wishes-title {
+  font-size: 0.76rem;
+  font-weight: bold;
+  color: var(--ink-sub);
   margin-bottom: 6px;
 }
 
-.wishes-tags {
+.wishes-list {
   display: flex;
   flex-wrap: wrap;
-  gap: 5px;
   justify-content: center;
+  gap: 6px;
 }
 
 .wish-tag {
-  background: rgba(145, 48, 46, 0.1);
-  border: 1px solid rgba(145, 48, 46, 0.35);
-  color: var(--sign-red-dark);
-  font-size: 0.72rem;
-  padding: 3px 9px;
+  display: inline-block;
+  padding: 4px 10px;
   border-radius: 999px;
+  background: var(--tag-bg);
+  border: 1px solid var(--tag-border);
+  color: var(--tag-text);
+  font-size: 0.72rem;
+  font-weight: bold;
+  line-height: 1.3;
   cursor: pointer;
 }
 
-.wish-tag:hover {
-  background: rgba(145, 48, 46, 0.2);
+.result-tags .wish-tag {
+  cursor: default;
 }
 
 .empty-wish {
   font-size: 0.74rem;
-  color: #9c867c;
+  color: var(--ink-sub);
 }
 
-/* 詠唱演出 */
-.chant-box {
-  padding: 16px 8px;
-  line-height: 1.8;
-}
-
-.chant-intro {
-  color: var(--sign-red);
-  font-weight: bold;
-  font-size: 1rem;
-  margin-bottom: 14px;
-}
-
-.chant-body {
-  font-size: 1.05rem;
-  font-weight: bold;
-  color: var(--text-main);
-  min-height: 56px;
-}
-
-.chant-body-en {
-  font-family: Georgia, serif;
-  font-style: italic;
-  font-size: 0.84rem;
-  color: var(--text-muted);
-  margin-top: 8px;
-  min-height: 36px;
-}
-
-.chant-outro {
-  color: var(--sign-red);
-  font-weight: bold;
-  font-size: 1.05rem;
-  margin-top: 14px;
-  transition: opacity 0.6s ease;
-}
-
-.hidden {
-  opacity: 0;
-}
-
-/* 結果画面 */
-.result-lead {
-  font-size: 0.82rem;
-  font-weight: bold;
-  color: var(--sign-red);
-  margin-bottom: 6px;
-}
-
-.pokemon-visual {
-  width: 155px;
-  height: 155px;
-  background: radial-gradient(circle, rgba(230, 195, 106, 0.25) 0%, transparent 70%);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 4px;
-}
-
-.pokemon-visual img {
-  width: 142px;
-  height: 142px;
-  object-fit: contain;
-  filter: drop-shadow(0 6px 12px rgba(60, 40, 30, 0.28));
-  animation: float 3s ease-in-out infinite;
-}
-
-@keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-5px); }
-}
-
-.result-name {
-  font-size: 1.55rem;
-  color: var(--text-main);
-}
-
-.result-name-en {
-  font-family: Georgia, serif;
-  font-size: 0.9rem;
-  color: var(--sign-red);
-  letter-spacing: 0.06em;
-  margin-bottom: 8px;
-}
-
-.result-desc {
-  font-size: 0.82rem;
-  color: var(--text-main);
-  line-height: 1.5;
-}
-
-.result-desc-en {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  font-size: 0.74rem;
-  color: var(--text-muted);
-  line-height: 1.45;
-  margin-top: 3px;
-}
-
-.result-actions {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
+/* ボタン共通 */
+.btn-primary,
+.btn-secondary,
+.btn-share,
+.btn-ghost {
   width: 100%;
-  margin-top: 14px;
+  padding: 12px 16px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 0.94rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.12s ease, opacity 0.12s ease, filter 0.12s ease;
+}
+
+.btn-primary {
+  background: linear-gradient(180deg, var(--ball-red) 0%, var(--ball-red-dark) 100%);
+  color: #ffffff;
+  border: 2px solid #751b17;
+  box-shadow: 0 5px 12px rgba(142, 35, 30, 0.28);
+}
+
+.btn-primary:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
 }
 
 .btn-share {
-  background: #2b211d;
-  color: #fffaf2;
-  padding: 9px 20px;
-  border-radius: 999px;
-  font-size: 0.82rem;
+  background: var(--x-bg);
+  color: #ffffff;
+  border: 2px solid #000000;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18);
+}
+
+.btn-share:hover {
+  filter: brightness(1.15);
+  transform: translateY(-1px);
+}
+
+.btn-secondary {
+  background: #ffffff;
+  color: var(--ball-red-dark);
+  border: 2px solid var(--ball-red);
+}
+
+.btn-secondary:hover {
+  background: #fff6f4;
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--ink-sub);
+  border: 1.5px solid #cdb89e;
+}
+
+.btn-ghost:hover {
+  background: #f5ede2;
+}
+
+.btn-en {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.72rem;
+  font-weight: normal;
+  opacity: 0.9;
+}
+
+/* 3. 詠唱画面 */
+.chant-lead {
+  font-size: 1rem;
+  font-weight: bold;
+  color: var(--ball-red-dark);
+  margin-bottom: 16px;
+}
+
+.chant-circle {
   width: 100%;
-  max-width: 260px;
+  min-height: 150px;
+  padding: 22px 16px;
+  border-radius: 28px;
+  border: 2px solid var(--gold);
+  background: radial-gradient(circle, #fffef9 0%, #f5ebdc 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 0 22px rgba(201, 164, 92, 0.35);
+  margin-bottom: 16px;
 }
 
-.btn-share:hover {
-  background: #44332d;
+.chant-text {
+  font-family: "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif;
+  font-size: 1.15rem;
+  font-weight: bold;
+  color: var(--ink);
+  line-height: 1.6;
 }
 
-.footer {
-  text-align: center;
+.chant-text-en {
+  margin-top: 8px;
+  font-size: 0.82rem;
+  color: var(--ink-sub);
+  font-style: italic;
+}
+
+.chant-outro {
+  font-family: "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif;
+  font-size: 1.25rem;
+  font-weight: bold;
+  color: var(--ball-red-dark);
+  animation: fadeIn 0.4s ease;
+}
+
+/* 4. 結果画面 */
+.result-lead {
+  font-size: 0.88rem;
+  font-weight: bold;
+  color: var(--ink-sub);
+  margin-bottom: 12px;
+}
+
+.result-art-frame {
+  width: 186px;
+  height: 186px;
+  margin: 0 auto 12px;
+  border-radius: 50%;
+  padding: 14px;
+  background: radial-gradient(circle, #ffffff 45%, #f5ead9 100%);
+  border: 3px solid var(--gold);
+  box-shadow: 0 8px 18px rgba(84, 58, 36, 0.16);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.result-art-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.result-name {
+  font-family: "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif;
+  font-size: 1.45rem;
+  color: var(--ball-red-dark);
+  line-height: 1.3;
+}
+
+.result-name-en {
+  font-size: 0.84rem;
+  color: var(--ink-sub);
+  margin: 2px 0 10px;
+}
+
+.result-tags {
+  margin-bottom: 12px;
+}
+
+.result-desc-box {
+  width: 100%;
+  padding: 12px 14px;
+  margin-bottom: 16px;
+  border-radius: 16px;
+  background: #f9f3ea;
+  border: 1px solid #dfd0ba;
+  text-align: left;
+}
+
+.result-desc {
+  font-size: 0.84rem;
+  color: var(--ink);
+  line-height: 1.55;
+}
+
+.result-desc-en {
+  margin-top: 6px;
+  font-size: 0.76rem;
+  color: var(--ink-sub);
+  line-height: 1.45;
+}
+
+.result-actions {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.app-footer {
   margin-top: 14px;
-  font-size: 0.72rem;
-  color: var(--text-muted);
-}
-.btn-share:hover {
-  background: #1d262f;
+  font-size: 0.7rem;
+  color: var(--ink-sub);
+  opacity: 0.85;
 }
 
-.footer {
-  text-align: center;
-  margin-top: 14px;
-  font-size: 0.72rem;
-  color: #6d6682;
+@media (max-width: 380px) {
+  .mirror-frame {
+    padding: 16px 10px 16px;
+    border-radius: 44px;
+  }
+
+  .mirror-inner {
+    padding: 32px 14px 20px;
+    border-radius: 34px;
+  }
+
+  .app-title {
+    font-size: 1.4rem;
+  }
 }
